@@ -1,6 +1,6 @@
 const prefix = 'dots-golf-play-';
-const version = prefix + 'b8f43daaeded5249';
-const files = ["./", "./_expo/static/js/web/AppEntry-7b34a87e7254f672fef4cb8b850afada.js", "./assets/assets/approach.05fe8e66bde8d152c122b2a397e602bc.jpg", "./assets/assets/icon.1fbfb854555dd4e22f25260f86a595b7.png", "./assets/dots-android.cb89dd7592071a3eb8723ea98e7fd099.png", "./icon.png", "./index.html", "./manifest.webmanifest"].map(path => new URL(path, self.registration.scope).href);
+const version = prefix + 'b815047bf114b624';
+const files = ["./", "./_expo/static/js/web/AppEntry-d0bf48ba23fe0774a7e6a949454a5206.js", "./assets/assets/approach.05fe8e66bde8d152c122b2a397e602bc.jpg", "./assets/assets/icon.1fbfb854555dd4e22f25260f86a595b7.png", "./assets/dots-android.cb89dd7592071a3eb8723ea98e7fd099.png", "./icon.png", "./index.html", "./manifest.webmanifest", "./register.js"].map(path => new URL(path, self.registration.scope).href);
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(version);
   await cache.addAll(files.map(url => new Request(url, { cache: 'reload' })));

@@ -42,15 +42,17 @@ details{padding:16px 22px;margin:10px 0}code{overflow-wrap:anywhere}small{color:
 <ol><li>Open the download on your phone. If prompted, allow the browser or file manager to install apps from this source.</li>
 <li>Tap <strong>Install</strong> or <strong>Update</strong>. Turn that installation permission off again afterward.</li>
 <li>Open <strong>Golfin’</strong> and enter your username. Keep the app installed to preserve local scores.</li></ol>
+<a id="android-play" hidden>Open web app in Google Chrome</a>
 <small>If your phone blocks the APK, use the <a href="play/">web app</a> instead. You can leave security protections on.</small>
 </article>
 <article id="iphone"><h2>iPhone &amp; iPad</h2><small>Native Apple beta coming later. Use the web version below.</small>
-<p class="meta">Home Screen web app · Safari</p>
-<a class="go" href="play/">Open Golfin’ in Safari</a>
-<ol><li>Open this page in <strong>Safari</strong> and tap the green button above.</li>
+<p class="meta">Home Screen web app · Google Chrome</p>
+<a class="go" id="apple-play" href="play/">Open Golfin’</a>
+<small id="chrome-help" hidden>Chrome unavailable? <a href="play/">Continue in this browser</a></small>
+<ol><li>Open Golfin’ in Google Chrome with the green button above.</li>
 <li>On the Golfin’ screen, tap <strong>Share → Add to Home Screen</strong>. Choose <strong>Open as Web App</strong> if shown, then <strong>Add</strong>.</li>
 <li>Launch Golfin’ from its new icon while online. Enter your username there. Let it finish loading before going offline.</li></ol>
-<small>These steps install the web version. <a href="https://support.apple.com/guide/iphone/iphea86e5236/ios">iPhone instructions</a></small>
+<small>These steps install the web version. <a href="https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DiOS&amp;hl=en">Chrome instructions</a></small>
 </article>
 </nav>
 <aside><img src="invite.png" alt="Scan to open this install guide"><div><strong>One scorekeeper per round</strong><br>Enter the other players’ names on one device. The QR code shares the app. It doesn’t join a live game or reveal your scores.</div></aside>
@@ -60,5 +62,23 @@ details{padding:16px 22px;margin:10px 0}code{overflow-wrap:anywhere}small{color:
 <small><a href="./course-directory.json" download>Download the US course directory</a> · OpenGolfAPI and © OpenStreetMap contributors · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></small>
 <small><a href="./hole-layouts.json" download>Download hole layouts</a> · Golf course data from <a href="https://numberandline.com/open">Number &amp; Line</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database Licence</a>. Some US course names and hole numbers from OpenGolfAPI (ODbL). Photography by <a href="https://unsplash.com/photos/lush-golf-course-with-bunkers-flagstick-and-distant-crowd-5M6NNQGUC74">Anthony Melone on Unsplash</a>. Aerial imagery from USGS / USDA NAIP.</small>
 <div class="links"><a href="privacy.html">Privacy policy</a> <a href="terms.html">Terms of use</a> <a href="delete.html">Delete your Golfin’ account</a></div></main>
-<script>if(/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))document.getElementById('iphone').classList.add('first')</script>
+<script>
+const agent = navigator.userAgent;
+const play = 'patrick-bailey-linux.github.io/dots-golf/play/';
+if (/iPhone|iPad|iPod/i.test(agent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+  document.getElementById('iphone').classList.add('first');
+  const button = document.getElementById('apple-play');
+  button.textContent = 'Open in Google Chrome';
+  if (!/CriOS/i.test(agent)) {
+    button.href = 'googlechromes://' + play;
+    document.getElementById('chrome-help').hidden = false;
+  }
+} else if (/Android/i.test(agent)) {
+  const button = document.getElementById('android-play');
+  button.hidden = false;
+  button.href = /Chrome\//i.test(agent) && !/EdgA|SamsungBrowser|; wv|OPR/i.test(agent)
+    ? 'play/'
+    : 'intent://' + play + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent('https://' + play) + ';end';
+}
+</script>
 </body></html>
